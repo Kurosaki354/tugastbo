@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemanfaatan Teori Bahasa Formal dan Automata — Automata Lab</title>
+<meta name="description" content="Penerapan teori bahasa formal dan automata pada compiler, pencarian dan validasi teks, protokol dan sistem kontrol, bahasa alami, bioinformatika, dan keamanan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="app">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 20a4 4 0 0 1-4-4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="logo">G→</span><span>Automata Lab</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" aria-label="Navigasi halaman">
+      <a href="index.html"><svg class="ic"><use href="#i-book"/></svg>Page 1 · CFG &amp; CFL</a>
+      <a href="aplikasi.html" aria-current="page"><svg class="ic"><use href="#i-chip"/></svg>Page 2 · Pemanfaatan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Page 2 dari 2 · Formal Language and Automata Theory</p>
+      <h1>Pemanfaatan Teori Bahasa Formal dan Automata</h1>
+      <p class="lead">Teori ini bukan sekadar latihan di atas kertas. Setiap kali Anda mengompilasi program, mencari kata di editor, mengisi formulir yang divalidasi, atau memakai aplikasi yang berpindah layar sesuai aksi Anda, ada automata dan grammar yang bekerja di baliknya. Halaman ini memetakan konsep teori ke penerapannya, lengkap dengan dua simulator.</p>
+      <div class="btn-row">
+        <a class="btn" href="#peta">Mulai Belajar</a>
+        <a class="btn ghost" href="#compiler">Coba Mini Compiler</a>
+      </div>
+    </div>
+    <aside class="card stat-card" aria-label="Ringkasan dari teori ke praktik">
+      <h3>Dari teori ke praktik</h3>
+      <table>
+        <tr><td>Regex / DFA</td><td>Lexer, grep</td></tr>
+        <tr><td>CFG / PDA</td><td>Parser</td></tr>
+        <tr><td>Finite State Machine</td><td>Protokol, kontrol</td></tr>
+        <tr><td>Turing Machine</td><td>Batas komputasi</td></tr>
+      </table>
+      <small>Pilihan alat yang tepat bergantung pada kompleksitas struktur yang harus dikenali.</small>
+    </aside>
+  </div>
+
+  <nav class="toc" aria-label="Daftar bagian">
+    <a href="#peta">1. Peta</a><a href="#compiler">2. Compiler</a><a href="#teks">3. Teks &amp; Validasi</a><a href="#sistem">4. Sistem &amp; Protokol</a><a href="#bahasa">5. NLP &amp; Bioinformatika</a><a href="#keamanan">6. Keamanan</a><a href="#batas">7. Batas</a><a href="#pilih">8. Memilih Alat</a><a href="#cek">Knowledge Check</a>
+  </nav>
+
+  <!-- ===== 1. PETA ===== -->
+  <section class="sect" id="peta">
+    <article class="card">
+      <h2>1. Peta Pemanfaatan</h2>
+      <p>Setiap tingkat dalam hierarki Chomsky punya "peran kerja" yang berbeda. Memahami kemampuan dan batas masing-masing membantu kita memilih alat yang paling sederhana namun cukup.</p>
+      <div class="table-wrap"><table class="data">
+        <tr><th>Konsep teori</th><th>Kemampuan</th><th>Penerapan</th><th>Contoh alat/sistem</th></tr>
+        <tr><td><b>Regular expression, DFA, NFA</b></td><td>Mengenali pola "datar" dengan memori terbatas</td><td>Pencarian pola, validasi format, tokenisasi</td><td>grep, validasi formulir, lexer (Flex)</td></tr>
+        <tr><td><b>CFG, PDA</b></td><td>Mengenali struktur bersarang</td><td>Parsing bahasa pemrograman, data terstruktur, kalimat</td><td>Bison/Yacc, ANTLR, parser JSON/XML</td></tr>
+        <tr><td><b>Finite State Machine (Mealy/Moore)</b></td><td>Memodelkan perilaku berbasis state dan event</td><td>Kontrol perangkat, protokol, logika game</td><td>Lampu lalu lintas, mesin penjual otomatis, TCP</td></tr>
+        <tr><td><b>Turing Machine, computability</b></td><td>Menentukan apa yang dapat dan tidak dapat dikomputasi</td><td>Memahami batas alat analisis dan verifikasi</td><td>Static analyzer, antivirus, model checker</td></tr>
+      </table></div>
+    </article>
+  </section>
+
+  <!-- ===== 2. COMPILER ===== -->
+  <section class="sect" id="compiler">
+    <article class="card">
+      <h2>2. Compiler dan Interpreter</h2>
+      <p>Compiler adalah penerapan paling terkenal dari teori ini. Tahap awal kompilasi memanfaatkan dua kelas bahasa sekaligus:</p>
+      <div class="flow" aria-label="Alur front-end compiler">
+        <div class="node">Kode sumber<small>"2 + 3 * (4 − 1)"</small></div><span class="arrow">→</span>
+        <div class="node">Lexer<small>regex / finite automaton</small></div><span class="arrow">→</span>
+        <div class="node">Token<small>NUM + NUM * ( NUM − NUM )</small></div><span class="arrow">→</span>
+        <div class="node">Parser<small>CFG / pushdown automaton</small></div><span class="arrow">→</span>
+        <div class="node">Parse tree<small>dasar tahap berikutnya</small></div>
+      </div>
+      <ul>
+        <li><b>Lexical analysis (lexer):</b> kode dipecah menjadi token (angka, identifier, operator). Pola token ditulis sebagai regular expression, diubah menjadi NFA lalu DFA oleh alat seperti Flex.</li>
+        <li><b>Syntax analysis (parser):</b> urutan token diperiksa terhadap CFG bahasa tersebut. Alat seperti Yacc/Bison dan ANTLR membangkitkan parser dari grammar, sesuai ide Page 1.</li>
+        <li><b>Tahap lanjut:</b> pemeriksaan tipe, optimisasi, dan pembangkitan kode bekerja di atas parse tree yang dihasilkan.</li>
+      </ul>
+
+      <h3>Mini Compiler Front-End</h3>
+      <p class="muted">Ketik ekspresi aritmetika. Lexer memecahnya menjadi token, parser (recursive descent) memeriksa sintaksnya terhadap grammar di bawah, lalu menampilkan parse tree dan nilainya. Coba juga ekspresi yang salah, misalnya <code>2 + * 3</code> atau <code>(1 + 2</code>.</p>
+<pre class="code">E → T ( (+ | −) T )*
+T → F ( (* | /) F )*
+F → NUMBER | ( E )</pre>
+      <div class="tool-controls">
+        <label>Ekspresi <input type="text" id="mcIn" value="2 + 3 * (4 - 1)" autocomplete="off" spellcheck="false" style="font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;width:min(20em,70vw)" aria-label="Ekspresi aritmetika"></label>
+        <button class="btn" id="mcRun" type="button">Analisis</button>
+      </div>
+      <div class="result-box" id="mcOut"></div>
+      <h4>Token</h4>
+      <div class="chips" id="mcTokens" aria-label="Daftar token"></div>
+      <h4>Parse tree</h4>
+      <pre class="code" id="mcTree"></pre>
+    </article>
+  </section>
+
+  <!-- ===== 3. TEKS & VALIDASI ===== -->
+  <section class="sect" id="teks">
+    <article class="card">
+      <h2>3. Pencarian Teks dan Validasi Input</h2>
+      <p>Regular expression dan finite automaton adalah tulang punggung operasi teks: pencarian dan penggantian di editor, perintah <code>grep</code>, validasi format email, nomor telepon, atau NIM pada formulir, dan pemindaian log. Mesin regex diterjemahkan menjadi automaton yang membaca teks simbol demi simbol dengan memori konstan.</p>
+      <ul>
+        <li><b>Multi-pattern search:</b> algoritma Aho–Corasick membangun sebuah automaton dari banyak kata kunci sekaligus sehingga teks cukup dipindai satu kali. Cara ini dipakai pada pencarian banyak pola (misalnya <code>grep -F</code>) dan pemindai tanda tangan.</li>
+        <li><b>Batas:</b> regex "murni" tidak dapat mencocokkan struktur bersarang sedalam sembarang, seperti tag HTML di dalam tag lain atau kurung seimbang. Untuk itu dibutuhkan parser berbasis CFG. Engine regex modern memiliki ekstensi tambahan, tetapi itu sudah melampaui regular expression dalam arti teori.</li>
+      </ul>
+
+      <h3>Simulator DFA</h3>
+      <p class="muted">Pilih salah satu automaton, masukkan string, dan telusuri perpindahan state langkah demi langkah.</p>
+      <div class="tool-controls">
+        <label>Automaton <select id="dfaSel"></select></label>
+        <label>String <input type="text" id="dfaIn" autocomplete="off" spellcheck="false" style="font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:9px;width:11em" aria-label="String input DFA"></label>
+        <button class="btn" id="dfaRun" type="button">Jalankan</button>
+      </div>
+      <p id="dfaNote" class="muted" style="margin-bottom:8px"></p>
+      <div class="table-wrap"><table class="data" id="dfaDelta"></table></div>
+      <div class="result-box" id="dfaOut">Pilih automaton dan klik Jalankan.</div>
+      <div class="table-wrap" style="margin-top:14px"><table class="data" id="dfaTrace" hidden></table></div>
+      <div class="callout warn" style="margin-top:16px"><p><b>Kaitan dengan materi Computational Complexity.</b> Engine regex yang memakai <i>backtracking</i> dapat memerlukan waktu eksponensial pada pola tertentu (misalnya pola dengan pengulangan bersarang seperti <code>(a+)+$</code> pada input panjang yang hampir cocok). Celah ini dikenal sebagai ReDoS. Engine berbasis automaton (DFA/NFA tanpa backtracking) menjamin waktu linear terhadap panjang input.</p></div>
+    </article>
+  </section>
+
+  <!-- ===== 4. SISTEM & PROTOKOL ===== -->
+  <section class="sect" id="sistem">
+    <article class="card">
+      <h2>4. Sistem Kontrol, Protokol, dan Perangkat Keras</h2>
+      <p>Banyak sistem berperilaku seperti <b>finite state machine</b>: pada setiap saat berada di satu state dari sejumlah terbatas, lalu berpindah state ketika ada event atau input.</p>
+      <div class="table-wrap"><table class="data">
+        <tr><th>Sistem</th><th>State</th><th>Event / transisi</th></tr>
+        <tr><td>Lampu lalu lintas</td><td>Merah, Hijau, Kuning</td><td>Timer habis: Merah → Hijau → Kuning → Merah</td></tr>
+        <tr><td>Mesin penjual otomatis</td><td>Menunggu, Saldo cukup, Mengeluarkan barang</td><td>Koin masuk, tombol dipilih, barang keluar</td></tr>
+        <tr><td>Protokol jaringan (TCP)</td><td>LISTEN, SYN-SENT, ESTABLISHED, TIME-WAIT, dan lainnya</td><td>Paket SYN/ACK/FIN diterima atau dikirim</td></tr>
+        <tr><td>NPC pada game</td><td>Patroli, Mengejar, Menyerang</td><td>Pemain terlihat, jarak dekat, kehilangan jejak</td></tr>
+        <tr><td>Rangkaian digital sekuensial</td><td>Nilai flip-flop</td><td>Pulsa clock dan sinyal input (model Mealy/Moore)</td></tr>
+      </table></div>
+      <p><b>Verifikasi formal.</b> Pada <i>model checking</i>, rancangan sistem (protokol, rangkaian, perangkat lunak kontrol) dimodelkan sebagai automaton, lalu sifat yang diinginkan seperti "pintu tidak pernah terbuka saat kereta bergerak" diperiksa secara otomatis terhadap seluruh perilaku yang mungkin. Teknik ini memakai perluasan automaton pada deret tak hingga.</p>
+    </article>
+  </section>
+
+  <!-- ===== 5. NLP & BIOINFORMATIKA ===== -->
+  <section class="sect" id="bahasa">
+    <article class="card">
+      <h2>5. Bahasa Alami dan Bioinformatika</h2>
+      <div class="grid c2">
+        <div class="card" style="box-shadow:none;background:#f3f7fc">
+          <h4 style="margin-top:0">Natural Language Processing</h4>
+          <p>Struktur frasa kalimat (kalimat → frasa nomina + frasa verba, dan seterusnya) dimodelkan dengan CFG. Dengan <i>probabilistic CFG</i>, setiap aturan diberi peluang agar parser dapat memilih tafsir paling mungkin saat kalimat ambigu. Bahasa alami juga punya ambiguitas, seperti pada kalimat "Saya melihat anak itu dengan teleskop".</p>
+        </div>
+        <div class="card" style="box-shadow:none;background:#f3f7fc">
+          <h4 style="margin-top:0">Struktur sekunder RNA</h4>
+          <p>Pasangan basa pada RNA membentuk struktur bersarang seperti stem-loop, mirip kurung seimbang. Karena itu struktur tersebut dapat dimodelkan dengan CFG (dalam praktik, <i>stochastic CFG</i>, misalnya pada pemodelan tRNA). Struktur yang saling menyilang (pseudoknot) berada di luar kemampuan CFG biasa.</p>
+        </div>
+        <div class="card" style="box-shadow:none;background:#f3f7fc;grid-column:1/-1">
+          <h4 style="margin-top:0">Pencarian motif DNA</h4>
+          <p>Motif pada urutan DNA (alfabet A, C, G, T) sering dinyatakan sebagai regular expression, misalnya "GA diikuti satu atau lebih T lalu C", dan dipindai dengan automaton secara efisien.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 6. KEAMANAN ===== -->
+  <section class="sect" id="keamanan">
+    <article class="card">
+      <h2>6. Keamanan dan Pengujian Perangkat Lunak</h2>
+      <ul>
+        <li><b>Deteksi pola serangan:</b> sistem pendeteksi intrusi dan antivirus memakai tanda tangan berbentuk regular expression atau multi-pattern automaton untuk memindai lalu lintas dan berkas.</li>
+        <li><b>Validasi input yang tegas:</b> menetapkan grammar yang jelas untuk input yang sah, lalu menolak segala sesuatu di luarnya. Parser yang menafsirkan input secara longgar atau berbeda-beda menjadi sumber celah keamanan.</li>
+        <li><b>Grammar-based fuzzing:</b> alat penguji menghasilkan input uji dari CFG format file atau protokol sehingga input lolos tahap parsing dan menguji logika di bagian dalam program.</li>
+        <li><b>Ketahanan terhadap ReDoS:</b> memilih engine regex berbasis automaton atau membatasi pola yang rawan backtracking eksponensial.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ===== 7. BATAS ===== -->
+  <section class="sect" id="batas">
+    <article class="card">
+      <h2>7. Batas Komputasi: Mengapa Analisis Program Tidak Pernah Sempurna</h2>
+      <p>Pada tingkat paling atas hierarki Chomsky, Turing Machine menunjukkan bahwa ada masalah yang tidak dapat diputuskan algoritma (undecidable), misalnya Halting Problem. <b>Teorema Rice</b> memperluas hasil ini: hampir semua pertanyaan bermakna tentang <em>perilaku</em> program (apakah program ini selalu berhenti, apakah tidak pernah mengakses memori terlarang, apakah ia mengandung bug tertentu) tidak dapat diputuskan secara sempurna untuk semua program.</p>
+      <p>Karena itu alat analisis statis, antivirus, dan verifikator memakai pendekatan: membatasi kelas program yang diperiksa, memakai aproksimasi (sehingga ada peringatan palsu), atau meminta bantuan manusia. Ini adalah alasan praktis mempelajari batas teori, selain kekuatannya. Topik ini bersambung dengan materi <i>Computational Complexity</i>: setelah tahu apa yang dapat diselesaikan, kita bertanya seberapa efisien menyelesaikannya.</p>
+    </article>
+  </section>
+
+  <!-- ===== 8. MEMILIH ALAT ===== -->
+  <section class="sect" id="pilih">
+    <article class="card">
+      <h2>8. Memilih Alat yang Tepat</h2>
+      <div class="table-wrap"><table class="data">
+        <tr><th>Jika masalah Anda…</th><th>Gunakan</th><th>Contoh</th></tr>
+        <tr><td>Mengenali pola datar tanpa nesting</td><td>Regular expression / DFA</td><td>Format email, nomor telepon, token</td></tr>
+        <tr><td>Struktur bersarang atau rekursif</td><td>CFG dan parser</td><td>Ekspresi, JSON, XML, kode program</td></tr>
+        <tr><td>Perilaku bergantung state dan event</td><td>Finite State Machine</td><td>Alur pembayaran, status pesanan, protokol</td></tr>
+        <tr><td>Perhitungan sembarang atau analisis perilaku program</td><td>Program umum (Turing-complete), dengan sadar akan batas undecidability</td><td>Aplikasi, static analyzer dengan aproksimasi</td></tr>
+      </table></div>
+      <p>Prinsip praktisnya: pilih mesin <b>paling sederhana yang cukup</b>. Semakin sederhana model yang dipakai, semakin mudah dianalisis, diverifikasi, dan dibuat efisien.</p>
+    </article>
+  </section>
+
+  <!-- ===== KNOWLEDGE CHECK ===== -->
+  <section class="sect" id="cek">
+    <article class="card">
+      <h2>Knowledge Check</h2>
+      <div id="kcList"></div>
+      <div class="result-box" id="kcScore">Skor: 0 dari 5 soal terjawab benar.</div>
+    </article>
+    <article class="card">
+      <h2>Referensi Akademis</h2>
+      <ol class="refs">
+        <li>Sipser, M. (2013). <i>Introduction to the Theory of Computation</i> (3rd ed.). Cengage Learning.</li>
+        <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2006). <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.). Pearson.</li>
+        <li>Aho, A. V., Lam, M. S., Sethi, R., &amp; Ullman, J. D. (2006). <i>Compilers: Principles, Techniques, and Tools</i> (2nd ed.). Pearson.</li>
+        <li>Jurafsky, D., &amp; Martin, J. H. <i>Speech and Language Processing</i> (3rd ed. draft). Stanford University.</li>
+        <li>Sakakibara, Y., Brown, M., Hughey, R., Mian, I. S., Sjölander, K., Underwood, R. C., &amp; Haussler, D. (1994). Stochastic context-free grammars for tRNA modeling. <i>Nucleic Acids Research</i>, 22(23), 5112–5120.</li>
+        <li>Cox, R. (2007). <i>Regular Expression Matching Can Be Simple And Slow</i>. swtch.com.</li>
+      </ol>
+    </article>
+    <div class="card next-card" style="margin-top:20px">
+      <div><b>Kembali ke Page 1</b><br><span class="muted">Ulangi konsep Context-Free Grammar dan Pushdown Automaton.</span></div>
+      <a class="btn ghost" href="index.html">← Page 1 · CFG &amp; CFL</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Automata Lab · Formal Language and Automata Theory · Page 2: Pemanfaatan Teori Bahasa Formal dan Automata</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
